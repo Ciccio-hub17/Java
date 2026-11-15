@@ -1,0 +1,151 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+set separator none
+hide empty members
+
+package "it.polito.po.model" {
+  abstract class Prodotto {
+    - id : String
+    # nome : String
+    # prezzoBase : Double
+    + getId() : String
+    + getNome() : String
+    + getPrezzoBase() : Double
+    # {abstract} getAliquotaIva() : Double
+    # {abstract} getExtraCosti() : Double
+    + getPrezzoLordo() : Double
+    + confrontaNome(altro : Prodotto) : int
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+  }
+
+  interface Spedibile {
+    + getPesoGrammi() : int
+    + getVolumeCm3() : int
+    + calcolaCostoSpedizione() : Double
+    + {static} assicurazione(valoreDichiarato : Double) : Double
+  }
+
+  class ProdottoFisico {
+    - pesoGrammi : int
+    - volumeCm3 : int
+    + getPesoGrammi() : int
+    + getVolumeCm3() : int
+  }
+
+  class ProdottoAssicurato {
+    - valoreDichiarato : Double
+    + getValoreDichiarato() : Double
+  }
+
+  class ProdottoDigitale {
+    - dimensioneMB : int
+    + getDimensioneMB() : int
+  }
+
+  class Abbonamento {
+    - durataMesi : int
+    + getDurataMesi() : int
+  }
+
+  class Carrello {
+    - items : List<Prodotto>
+    + aggiungi(p : Prodotto)
+    + rimuovi(p : Prodotto)
+    + getSize() : int
+    + getItem(index : int) : Prodotto
+    + getItems() : List<Prodotto>
+    + toList() : List<Prodotto>
+    + getTotale() : Double
+    + totaleConSconto(sconto : Sconto) : Double
+    + totaleConSconti(s1 : Sconto, s2 : Sconto) : Double
+    + salvaScontrino(file : Path)
+  }
+}
+
+package "it.polito.po.sconti" {
+  interface Sconto {
+    + applica(importoLordo : Double) : Double
+  }
+  class ScontoPercentuale {
+    - percento : Double
+  }
+  class ScontoFisso {
+    - valore : Double
+  }
+}
+
+package "it.polito.po.compare" {
+  interface "Comparator<T>" as Comparator <<functional>> {
+    + compare(o1 : T, o2 : T) : int
+    + inverso() : Comparator<T>
+  }
+  class NameComparator
+  class PrezzoComparator
+  class PesoComparator {
+    + {static} pesoDi(p : Prodotto) : int
+  }
+  class Sorter {
+    + {static} ordina(elementi : List<T>, comparatore : Comparator<T>)
+  }
+}
+
+package "it.polito.po.io" {
+  class CatalogoFile {
+    + {static} SEPARATORE : String
+    + {static} carica(file : Path) : List<Prodotto>
+    + {static} salva(catalogo : List<Prodotto>, file : Path)
+  }
+}
+
+package "it.polito.po.exceptions" {
+  abstract class CarrelloException
+  class ProdottoDuplicatoException {
+    + getProdotto() : Prodotto
+  }
+  class ProdottoNonTrovatoException {
+    + getProdotto() : Prodotto
+  }
+  class CatalogoException {
+    - riga : int
+    + getRiga() : int
+  }
+}
+
+class App {
+  + {static} main(args : String[])
+}
+
+Prodotto <|-- ProdottoFisico
+Prodotto <|-- ProdottoDigitale
+Prodotto <|-- Abbonamento
+ProdottoFisico <|-- ProdottoAssicurato
+Spedibile <|.. ProdottoFisico
+
+Carrello "1" o-- "*" Prodotto : items
+
+Sconto <|.. ScontoPercentuale
+Sconto <|.. ScontoFisso
+Carrello ..> Sconto : usa
+
+Comparator <|.. NameComparator : <Prodotto>
+Comparator <|.. PrezzoComparator : <Prodotto>
+Comparator <|.. PesoComparator : <Prodotto>
+Sorter ..> Comparator : usa
+Sorter ..> Prodotto : ordina
+
+CatalogoFile ..> Prodotto : crea
+CatalogoFile ..> CatalogoException : lancia
+
+Exception <|-- CarrelloException
+CarrelloException <|-- ProdottoDuplicatoException
+CarrelloException <|-- ProdottoNonTrovatoException
+Exception <|-- CatalogoException
+Carrello ..> ProdottoDuplicatoException : lancia
+Carrello ..> ProdottoNonTrovatoException : lancia
+
+App ..> CatalogoFile
+App ..> Carrello
+App ..> Sorter
+@enduml

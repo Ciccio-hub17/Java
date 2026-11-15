@@ -1,0 +1,6 @@
+# tipo;id;nome;prezzoBase;...
+FISICO;P001;Libro;25.0;500;1000
+DIGITALE;D001;Ebook;15.0;3
+ABBONAMENTO;A001;Abbonamento mensile;9.99;6
+FISICO;P002;Laptop;1299.0;2500;3500
+ASSICURATO;P003;Fotocamera reflex;1599.0;900;2000;1600.00

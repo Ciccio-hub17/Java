@@ -1,0 +1,50 @@
+# Pipeline GitLab CI: compila, esegue i test JUnit e produce il jar eseguibile.
+image: maven:3.9-eclipse-temurin-25
+
+# Tutti i job girano sul runner con tag "oop"
+default:
+  tags:
+    - oop
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  MAVEN_CLI_OPTS: "--batch-mode --no-transfer-progress"
+
+# La cache del repository Maven evita di riscaricare le dipendenze a ogni pipeline.
+cache:
+  key: maven-$CI_COMMIT_REF_SLUG
+  paths:
+    - .m2/repository
+
+stages:
+  - build
+  - test
+  - package
+
+build:
+  stage: build
+  script:
+    - mvn $MAVEN_CLI_OPTS compile
+
+test:
+  stage: test
+  script:
+    - mvn $MAVEN_CLI_OPTS test
+  artifacts:
+    when: always
+    expire_in: 1 week
+    # GitLab legge i report surefire e mostra i risultati dei test nella merge request
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
+
+package:
+  stage: package
+  script:
+    - mvn $MAVEN_CLI_OPTS package -DskipTests
+    - java -jar target/bottega-po.jar
+  artifacts:
+    name: "bottega-po-$CI_COMMIT_SHORT_SHA"
+    expire_in: 1 month
+    paths:
+      - target/bottega-po.jar
+      - data/catalogo.csv
