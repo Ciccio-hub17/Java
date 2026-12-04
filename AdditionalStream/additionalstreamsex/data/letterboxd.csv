@@ -1,0 +1,113 @@
+U;mia
+U;leo
+U;sofia
+U;alex
+U;noah
+U;newbie
+M;Kill Bill: Vol. 1;2003;111;Quentin Tarantino;Uma Thurman|Lucy Liu|Vivica A. Fox|David Carradine;ACTION|CRIME
+M;Kill Bill: Vol. 2;2004;137;Quentin Tarantino;Uma Thurman|David Carradine|Daryl Hannah;ACTION|CRIME|THRILLER
+M;La La Land;2016;128;Damien Chazelle;Emma Stone|Ryan Gosling|John Legend;ROMANCE|MUSIC|DRAMA
+M;The Grand Budapest Hotel;2014;99;Wes Anderson;Ralph Fiennes|Tony Revolori|Saoirse Ronan|Willem Dafoe;COMEDY|DRAMA
+M;Spider-Man: Into the Spider-Verse;2018;117;Bob Persichetti|Peter Ramsey|Rodney Rothman;Shameik Moore|Hailee Steinfeld|Jake Johnson;ANIMATION|ACTION|ADVENTURE
+M;Bo Burnham: Inside;2021;87;Bo Burnham;Bo Burnham;COMEDY|MUSIC
+M;Barbie;2023;114;Greta Gerwig;Margot Robbie|Ryan Gosling|America Ferrera;COMEDY|FANTASY|ADVENTURE
+M;Oppenheimer;2023;180;Christopher Nolan;Cillian Murphy|Emily Blunt|Matt Damon|Robert Downey Jr.;DRAMA|HISTORY
+M;Dune;2021;155;Denis Villeneuve;Timothee Chalamet|Zendaya|Rebecca Ferguson|Oscar Isaac;SCI_FI|ADVENTURE
+M;Dune: Part Two;2024;166;Denis Villeneuve;Timothee Chalamet|Zendaya|Rebecca Ferguson|Austin Butler;SCI_FI|ADVENTURE
+M;Everything Everywhere All at Once;2022;139;Daniel Kwan|Daniel Scheinert;Michelle Yeoh|Stephanie Hsu|Ke Huy Quan;SCI_FI|ACTION|COMEDY
+M;Spider-Man: Across the Spider-Verse;2023;140;Joaquim Dos Santos|Kemp Powers|Justin K. Thompson;Shameik Moore|Hailee Steinfeld|Oscar Isaac;ANIMATION|ACTION|ADVENTURE
+M;Parasite;2019;132;Bong Joon Ho;Song Kang-ho|Lee Sun-kyun|Cho Yeo-jeong;THRILLER|DRAMA|COMEDY
+M;Poor Things;2023;141;Yorgos Lanthimos;Emma Stone|Mark Ruffalo|Willem Dafoe;FANTASY|DRAMA|COMEDY
+M;Challengers;2024;131;Luca Guadagnino;Zendaya|Josh O’Connor|Mike Faist;ROMANCE|DRAMA
+M;Past Lives;2023;106;Celine Song;Greta Lee|Teo Yoo|John Magaro;ROMANCE|DRAMA
+M;The Wild Robot;2024;102;Chris Sanders;Lupita Nyong’o|Pedro Pascal|Kit Connor;ANIMATION|ADVENTURE|SCI_FI
+M;Sinners;2025;137;Ryan Coogler;Michael B. Jordan|Hailee Steinfeld|Miles Caton;HORROR|MUSIC|THRILLER
+M;Wicked;2024;160;Jon M. Chu;Cynthia Erivo|Ariana Grande|Jonathan Bailey;FANTASY|MUSIC|ROMANCE
+M;The Batman;2022;176;Matt Reeves;Robert Pattinson|Zoe Kravitz|Paul Dano;ACTION|CRIME|MYSTERY
+M;Interstellar;2014;169;Christopher Nolan;Matthew McConaughey|Anne Hathaway|Jessica Chastain;SCI_FI|DRAMA|ADVENTURE
+M;Arrival;2016;116;Denis Villeneuve;Amy Adams|Jeremy Renner|Forest Whitaker;SCI_FI|DRAMA|MYSTERY
+M;Nosferatu;2024;132;Robert Eggers;Lily-Rose Depp|Nicholas Hoult|Bill Skarsgard|Willem Dafoe;HORROR|FANTASY
+M;Flow;2024;85;Gints Zilbalodis;;ANIMATION|ADVENTURE
+M;Anora;2024;139;Sean Baker;Mikey Madison|Mark Eydelshteyn|Yura Borisov;COMEDY|DRAMA
+D;mia;Kill Bill: Vol. 1;WATCHED
+D;mia;La La Land;WATCHED
+D;mia;The Grand Budapest Hotel;WATCHED
+D;mia;Spider-Man: Into the Spider-Verse;WATCHED
+D;mia;Bo Burnham: Inside;WATCHED
+D;mia;Kill Bill: Vol. 2;WATCHLIST
+D;mia;Spider-Man: Across the Spider-Verse;WATCHLIST
+D;mia;Barbie;WATCHLIST
+D;mia;Poor Things;WATCHLIST
+D;mia;Sinners;WATCHLIST
+D;mia;Flow;WATCHLIST
+D;mia;Oppenheimer;WATCHLIST
+D;leo;Kill Bill: Vol. 1;WATCHED
+D;leo;Kill Bill: Vol. 2;WATCHED
+D;leo;Spider-Man: Into the Spider-Verse;WATCHED
+D;leo;Spider-Man: Across the Spider-Verse;WATCHED
+D;leo;Dune;WATCHED
+D;leo;Dune: Part Two;WATCHED
+D;leo;Sinners;WATCHLIST
+D;leo;The Batman;WATCHLIST
+D;leo;Oppenheimer;WATCHLIST
+D;leo;Everything Everywhere All at Once;WATCHLIST
+D;leo;The Wild Robot;WATCHLIST
+D;sofia;La La Land;WATCHED
+D;sofia;The Grand Budapest Hotel;WATCHED
+D;sofia;Barbie;WATCHED
+D;sofia;Past Lives;WATCHED
+D;sofia;Poor Things;WATCHED
+D;sofia;Challengers;WATCHLIST
+D;sofia;Wicked;WATCHLIST
+D;sofia;Anora;WATCHLIST
+D;sofia;Bo Burnham: Inside;WATCHLIST
+D;sofia;Parasite;WATCHLIST
+D;alex;Oppenheimer;WATCHED
+D;alex;Interstellar;WATCHED
+D;alex;Arrival;WATCHED
+D;alex;Dune;WATCHED
+D;alex;Everything Everywhere All at Once;WATCHED
+D;alex;Parasite;WATCHED
+D;alex;Dune: Part Two;WATCHLIST
+D;alex;Sinners;WATCHLIST
+D;alex;Nosferatu;WATCHLIST
+D;alex;Challengers;WATCHLIST
+D;alex;Spider-Man: Across the Spider-Verse;WATCHLIST
+D;noah;Bo Burnham: Inside;WATCHED
+D;noah;Spider-Man: Into the Spider-Verse;WATCHED
+D;noah;Barbie;WATCHED
+D;noah;The Wild Robot;WATCHED
+D;noah;Flow;WATCHED
+D;noah;Spider-Man: Across the Spider-Verse;WATCHLIST
+D;noah;Wicked;WATCHLIST
+D;noah;Past Lives;WATCHLIST
+D;noah;Dune: Part Two;WATCHLIST
+D;noah;The Grand Budapest Hotel;WATCHLIST
+D;newbie;La La Land;WATCHLIST
+D;newbie;The Wild Robot;WATCHLIST
+R;mia;Kill Bill: Vol. 1;4.5;The action sequences are unforgettable
+R;mia;La La Land;5;The ending stays with you
+R;mia;The Grand Budapest Hotel;4.5;Every frame feels carefully composed
+R;mia;Spider-Man: Into the Spider-Verse;5;Animation at its best
+R;mia;Bo Burnham: Inside;4;Funny and surprisingly moving
+R;leo;Kill Bill: Vol. 1;5;The action sequences are unforgettable
+R;leo;Kill Bill: Vol. 2;4;Enjoyed this film
+R;leo;Spider-Man: Into the Spider-Verse;4.5;Animation at its best
+R;leo;Spider-Man: Across the Spider-Verse;5;Enjoyed this film
+R;leo;Dune;4;Enjoyed this film
+R;leo;Dune: Part Two;5;Epic on the big screen
+R;sofia;La La Land;4.5;The ending stays with you
+R;sofia;The Grand Budapest Hotel;5;Every frame feels carefully composed
+R;sofia;Barbie;4;Enjoyed this film
+R;sofia;Past Lives;5;Enjoyed this film
+R;sofia;Poor Things;4;Enjoyed this film
+R;alex;Oppenheimer;5;Enjoyed this film
+R;alex;Interstellar;5;Enjoyed this film
+R;alex;Arrival;4.5;Enjoyed this film
+R;alex;Dune;4;Enjoyed this film
+R;alex;Everything Everywhere All at Once;4.5;Enjoyed this film
+R;alex;Parasite;5;Enjoyed this film
+R;noah;Bo Burnham: Inside;5;Funny and surprisingly moving
+R;noah;Spider-Man: Into the Spider-Verse;5;Animation at its best
+R;noah;Barbie;3.5;Enjoyed this film
+R;noah;The Wild Robot;4.5;Enjoyed this film

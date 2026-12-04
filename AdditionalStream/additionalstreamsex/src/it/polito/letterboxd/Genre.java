@@ -1,0 +1,6 @@
+package it.polito.letterboxd;
+
+public enum Genre {
+    ACTION, ADVENTURE, ANIMATION, COMEDY, CRIME, DRAMA, FANTASY,
+    HORROR, MUSIC, MYSTERY, ROMANCE, SCI_FI, THRILLER, HISTORY, DOCUMENTARY
+}
