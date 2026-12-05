@@ -42,6 +42,10 @@ public final class User {
         return watchlist;
     }
 
+    public Map<String, Review> getReviews(){
+        return reviews;
+    }
+
     public User(String username) { this.username = username; }
     public String getUsername() { return username; }
     @Override public boolean equals(Object other) {

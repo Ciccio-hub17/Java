@@ -69,67 +69,128 @@ public class LetterboxdDB {
 
     /** Find movies by case-insensitive title substring. */
     public List<Movie> searchByTitle(String keyword) {
-        throw new UnsupportedOperationException("TODO R2");
+        return movies.entrySet().stream()
+                .map(entry -> entry.getValue())
+                .filter (movie -> movie.getTitle().toLowerCase().contains(keyword.toLowerCase())).toList();
     }
 
     /** Find movies by genre, newest first. */
     public List<Movie> moviesByGenre(Genre genre) {
-        throw new UnsupportedOperationException("TODO R2");
+        return movies.entrySet().stream()
+                .map(entry -> entry.getValue())
+                .filter (movie -> movie.getGenres().contains(genre))
+                .sorted(Comparator.comparing(Movie::getYear).reversed()
+                .thenComparing(movie -> movie.getTitle())).toList();
     }
 
     /** Find short movies in one user’s watchlist. */
     public List<Movie> shortWatchlist(String username, int maxMinutes) throws LBException {
-        throw new UnsupportedOperationException("TODO R2");
+        return users.get(username).getWatchlist().stream()
+                .filter(movie -> movie.getRuntime() <= maxMinutes)
+                .sorted(Comparator.comparing(Movie::getRuntime).
+                thenComparing(movie -> movie.getTitle())).toList();
     }
 
     // ---------------- R3 ----------------
 
     /** Sum the runtimes of distinct watched movies. */
     public int totalWatchedMinutes(String username) throws LBException {
-        throw new UnsupportedOperationException("TODO R3");
+        if (users.get(username).getWatched().isEmpty()){
+            return 0;
+        }
+        return users.get(username).getWatched().stream()
+                .collect (Collectors.summingInt(movie -> movie.getRuntime()));
     }
 
     /** Average one user’s existing ratings. */
     public OptionalDouble averageRating(String username) throws LBException {
-        throw new UnsupportedOperationException("TODO R3");
+        if (users.get(username).getReviews().isEmpty()){
+            return OptionalDouble.empty();
+        }
+        return OptionalDouble.of(users.get(username).getReviews()
+                .entrySet().stream()
+                .collect(Collectors.averagingDouble(entry -> entry.getValue().getRating())));
     }
 
     /** Return up to n of a user’s highest-rated movies. */
     public List<Movie> topRatedMovies(String username, int n) throws LBException {
-        throw new UnsupportedOperationException("TODO R3");
+        if (n == 0 || users.get(username).getReviews().isEmpty()){
+            return new ArrayList<>();
+        }
+        return users.get(username).getReviews().entrySet()
+                .stream().map(entry -> entry.getValue())
+                .sorted(Comparator.comparing(Review::getRating).reversed().thenComparing(r -> r.getMovie().getTitle())).
+                map(r -> r.getMovie()).limit(n).toList();
     }
 
     // ---------------- R4 ----------------
 
     /** Return distinct actors in a user’s watched movies, by name. */
     public List<Actor> watchedActors(String username) throws LBException {
-        throw new UnsupportedOperationException("TODO R4");
+        return users.get(username).getWatched().stream()
+                .flatMap(m -> m.getCast().stream())
+                .distinct().sorted(Comparator.comparing(Actor::getName)).toList();
     }
 
     /** Count watched movies by genre. */
     public Map<Genre, Long> watchedMoviesByGenre(String username) throws LBException {
-        throw new UnsupportedOperationException("TODO R4");
+        return users.get(username).getWatched()
+                .stream().flatMap(m -> m.getGenres().stream()).
+                collect(Collectors.groupingBy(g -> g, Collectors.counting()));
     }
 
     /** Compute the community average for every reviewed movie. */
     public Map<Movie, Double> averageRatingsByMovie() {
-        throw new UnsupportedOperationException("TODO R4");
+        return users.entrySet().stream()
+                .map (entry -> entry.getValue()).
+                flatMap(u -> u.getReviews().entrySet().stream().map(entry -> entry.getValue()))
+                .collect(Collectors.groupingBy(r -> r.getMovie(), Collectors.averagingDouble(r -> r.getRating())));
     }
 
     // ---------------- R5 ----------------
 
+    private Integer score (Movie m, Set<Genre> genres){
+        Integer sum = 0;
+        for (Genre g : m.getGenres()){
+            if (genres.contains(g)){
+                sum++;
+            }
+        }
+        return sum;
+    }
+
     /** Rank watchlist movies by overlap with genres of highly rated movies. */
     public List<Movie> recommendFromWatchlist(String username, int n) throws LBException {
-        throw new UnsupportedOperationException("TODO R5");
+        if (n == 0){
+            return new ArrayList<>();
+        }
+        Set<Genre> favouriteGenres = users.get(username).getReviews()
+                                        .entrySet().stream()
+                                        .filter(e -> e.getValue().getRating() >= 4)
+                                        .flatMap(e -> e.getValue().getMovie().getGenres().stream())
+                                        .collect(Collectors.toSet());
+        return users.get(username).getWatchlist()
+                .stream()
+                .filter(m -> score(m, favouriteGenres) > 0)
+                .sorted(Comparator.comparingInt((Movie m) -> score(m, favouriteGenres)).reversed().thenComparing(Movie::getTitle))
+                .limit(n).toList();
     }
 
     /** Count watched movies by director (including co-directors). */
     public Map<Director, Long> watchedMoviesByDirector(String username) throws LBException {
-        throw new UnsupportedOperationException("TODO R5");
+        return users.get(username).getWatched().stream()
+                .flatMap(m -> m.getDirectors().stream())
+                .collect(Collectors.groupingBy(d -> d, Collectors.counting()));
     }
 
     /** Rank movies by number of user watchlists. */
     public List<Movie> mostWatchlistedMovies(int n) {
-        throw new UnsupportedOperationException("TODO R5");
+        Map<Movie, Long> count = users.entrySet().stream()
+                                .map(e -> e.getValue())
+                                .flatMap(u -> u.getWatchlist().stream())
+                                .collect (Collectors.groupingBy(m -> m, Collectors.counting()));
+
+        return count.entrySet().stream().sorted(Map.Entry.<Movie, Long>comparingByValue().reversed().thenComparing(e -> e.getKey().getTitle()))
+                .map(e -> e.getKey()).limit(n).toList();
     }
 }
