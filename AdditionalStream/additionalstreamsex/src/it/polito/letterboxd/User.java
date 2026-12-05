@@ -1,10 +1,46 @@
 package it.polito.letterboxd;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
 public final class User {
     private final String username;
 
-    // TODO R1: choose collections for this user's watched movies, watchlist and reviews.
-    // Add fields and methods as needed.
+    private Set<Movie> watched = new HashSet<>();
+    private Set<Movie> watchlist = new HashSet<>();
+    private Map<String, Review> reviews = new HashMap<>();
+
+    public int addToWatchlist (Movie movie){
+        if (!watched.contains(movie)){
+            watchlist.add(movie);
+        }
+        return watchlist.size();
+    }
+
+    public int markAsWatched (Movie movie){
+        if (watchlist.contains(movie)){
+            watchlist.remove(movie);
+        }
+        watched.add(movie);
+        return watched.size();
+    }
+
+    public void addReview (Movie movie, Review review) throws LBException{
+        if (!watched.contains(movie)){
+            throw new LBException("You can't do a review of a movie that you didn't see");
+        }
+        reviews.put(movie.getTitle(), review);
+    }
+
+    public Set<Movie> getWatched (){
+        return watched;
+    }
+
+    public Set<Movie> getWatchlist (){
+        return watchlist;
+    }
 
     public User(String username) { this.username = username; }
     public String getUsername() { return username; }

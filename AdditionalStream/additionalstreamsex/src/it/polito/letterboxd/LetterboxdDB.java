@@ -7,42 +7,62 @@ import java.util.stream.Collectors;
 public class LetterboxdDB {
     // TODO R1: choose and initialize your own data structures.
     // You may add private helpers and private nested classes.
+    private Map<String, Movie> movies = new HashMap<>();
+    private Map<String, User> users = new HashMap<>();
 
     // ---------------- R1 ----------------
 
     /** Register a movie; return catalog size. */
     public int addMovie(Movie movie) throws LBException {
-        throw new UnsupportedOperationException("TODO R1");
+        if (movies.containsKey(movie.getTitle())){
+            throw new LBException("Duplicate movie");
+        }
+        movies.put(movie.getTitle(), movie);
+        return movies.size();
     }
 
     /** Register a username; return number of users. */
     public int addUser(String username) throws LBException {
-        throw new UnsupportedOperationException("TODO R1");
+        if (users.containsKey(username)){
+            throw new LBException("Duplicate user");
+        }
+        users.put(username, new User (username));
+        return users.size();
     }
 
     /** Add an unwatched movie; return watchlist size. */
     public int addToWatchlist(String username, String title) throws LBException {
-        throw new UnsupportedOperationException("TODO R1");
+        if (!users.containsKey(username) || !movies.containsKey(title)){
+            throw new LBException("Film or user don't exist");
+        }
+        return users.get(username).addToWatchlist(movies.get(title));
     }
 
     /** Mark a movie as watched and remove it from the watchlist; return watched count. */
     public int markAsWatched(String username, String title) throws LBException {
-        throw new UnsupportedOperationException("TODO R1");
+        if (!users.containsKey(username) || !movies.containsKey(title)){
+            throw new LBException("Film or user don't exist");
+        }
+        return users.get(username).markAsWatched(movies.get(title));
     }
 
     /** Create or replace a review for a watched movie. */
     public void addReview(String username, String title, double rating, String text) throws LBException {
-        throw new UnsupportedOperationException("TODO R1");
+        if (!users.containsKey(username) || !movies.containsKey(title) || rating < 0.5 || rating > 5 || (rating % 0.5) != 0){
+            throw new LBException("Film doesn't exist or user dowsn't exist or rating is out of bounds");
+        }
+        users.get(username).addReview(movies.get(title), new Review(users.get(username), movies.get(title), rating, text));
+
     }
 
     /** Return the user's watched movies. */
     public Set<Movie> getWatched(String username) throws LBException {
-        throw new UnsupportedOperationException("TODO R1");
+        return users.get(username).getWatched();
     }
 
     /** Return the user's watchlist. */
     public Set<Movie> getWatchlist(String username) throws LBException {
-        throw new UnsupportedOperationException("TODO R1");
+        return users.get(username).getWatchlist();
     }
 
     // ---------------- R2 ----------------
